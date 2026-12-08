@@ -1,10 +1,11 @@
 # OOPS
 
 ## What is OOP?
-- It is a way of programming by which you structure and organize our code 
 
+- It is a way of programming by which you structure and organize our code
 
-## Abstraction 
+## Abstraction
+
 - Abstraction is hiding the implementation details from User and exposing only the essential features to User.
 - Abstraction can be implemented by using abstract(keyword), class and inerface and normal class
 
@@ -19,15 +20,18 @@
         ▼            ▼            ▼
    Interface    Abstract Class   Class API
 ```
+
 ### Through Abstract Keyword
+
 - Imagine different types of payments.
 - Every payment must have a pay() method, but the base Payment class doesn't specify exactly how payment happens.
+
 ```ts
 abstract class Payment {
     abstract pay(amount: number) : void;
 }
 
-//Payment through Credit card 
+//Payment through Credit card
 class CreditCardPayment extend Payment{
     pay(amount: number): void{
         console.log(`Paid ${amount} using Credit Card Payment`);
@@ -44,6 +48,7 @@ class UPIPayment extend Payment{
 const payment = new CreditCardPayment();
 payment.pay(100);
 ```
+
 ```text
               Payment
          abstract class
@@ -59,26 +64,29 @@ payment.pay(100);
         ▼                 ▼
  Credit Card logic     UPI logic
 ```
+
 - The caller only knows payment.pay(), It does not worry about how that particular payment processed.
 
-### Thriugh interface and class
+### Through interface and class
+
 ```ts
-interface Payment{
-    pay(amount: number): void;
+interface Payment {
+  pay(amount: number): void;
 }
 
-class CreditCardPayment implements Payment{
-    pay(amount: number): void{
-        console.log(`Paid ${amount} using Credit Card Payment`);
-    }
+class CreditCardPayment implements Payment {
+  pay(amount: number): void {
+    console.log(`Paid ${amount} using Credit Card Payment`);
+  }
 }
 
-class UPIPayment implements Payment{
-    pay(amount: number): void{
-        console.log(`Paid ${amount} using Credit Card Payment`);
-    }
+class UPIPayment implements Payment {
+  pay(amount: number): void {
+    console.log(`Paid ${amount} using Credit Card Payment`);
+  }
 }
 ```
+
 ```txt
               Payment interface
                      │
@@ -93,18 +101,22 @@ class UPIPayment implements Payment{
              ▼               ▼
        HOW to pay          HOW to pay
 ```
+
 - The user of these classes doesn't need to know the internal implementation.
 - Example:
+
 ```ts
-function makepayment(payment: Payment): void{
-    payment.pay(100);
+function makepayment(payment: Payment): void {
+  payment.pay(100);
 }
 
 makePayment(new CreditCardPayment());
 
 makePayment(new UpiPayment());
 ```
+
 - makePayment() only knows:
+
 ```txt
 I received a Payment
         ↓
@@ -113,11 +125,14 @@ It has pay()
 Call pay()
 ```
 
-#### Rules 
+#### Rules
+
 - You cannot directly create an object of an abstract class.
+
 ```ts
 const p = new Payment(); // ❌
 ```
+
 ## Class and Objects
 
 ### Class
