@@ -1,92 +1,96 @@
-// ************** Abstraction ******************
-// ------------ Example - 1 ----------------------
-//shapes
-//Area, Parameter
-interface Shape {
-    area(): number;
-    perimeter(): number;
-}
-
-class Circle implements Shape{
-    constructor(private radius: number){}
-
-    // area function 
-    area(): number{
-        return Math.PI * this.radius * this.radius;
-    }
-
-    //perimeter function
-    perimeter(): number {
-        return 2 * Math.PI * this.radius;
-    }
-}
-
-class Rectangle implements Shape{
-    constructor(private length: number,private width: number){}
-
-    // area function 
-    area(): number{
-        return this.length * this.width;
-    }
-
-    //perimeter function
-    perimeter(): number {
-        return 2 * (this.length +  this.width);
-    }
-}
-// So far now no abstraction is implemented 
-
-
-
-// Single function to calculate total area 
-// This function works with the abstraction "Shape".
-// It does not care whether the actual object is
-// Circle, Rectangle, or any other Shape.
-function calcTotalArea(shape: Shape): number {
-    return shape.area();
-}
-
-
-// Client Code 
-let circle = new Circle(5);
-let rect = new Rectangle(3,8);
-
-console.log('Area of Circle : ', calcTotalArea(circle));
-console.log('Area of Rect : ', calcTotalArea(rect));
-
-console.log("**************** END *****************");
-
-// --------------------- Exercise --------------------------
+// Example of OOPs
 /*
-Quest : JavaScript by default offers a date class in the browser and you can use this date class to get the
-
-current year, the current month, and the current date.
-
-So what I want you to do is to use the date class and write some code to print the current year, the
-
-current month, as well as the current date.
-
-Once we have done this, I would help you understand how you used abstraction while getting this information
-
-from the JavaScript date object.
+We define a Task class with properties id, title, description, dueDate, and completed,
+ along with methods complete() and incomplete() to mark tasks as completed or incomplete. 
+ We create instances of the Task class (task1 and task2) representing different tasks.
+We demonstrate marking task1 as completed and then output the details of both tasks.
 */
 
+class Task {
+  // Define properties of class that is accesable inside the class only
+  private id: number;
+  private title: string;
+  private description: string;
+  private dueDate: Date;
+  private completed: boolean;
 
-// Date object 
-const now = new Date();
+  // Constructor
+  constructor(taskInfo: {
+    id: number;
+    title: string;
+    description: string;
+    dueDate: Date;
+  }) {
+    this.id = taskInfo.id;
+    this.title = taskInfo.title;
+    this.description = taskInfo.description;
+    this.dueDate = taskInfo.dueDate;
+    this.completed = false; // By default task is not completed
+  }
 
-// Curent Year 
-const currYear = now.getFullYear();
+  // Method to mark task as complete
+  complete() {
+    this.completed = true;
+  }
 
-// Current Month 
-const currMonth = now.getMonth() + 1;
+  //Method to mark class as incomplete
+  incomplete() {
+    this.completed = false;
+  }
+}
 
-// CUrrent Date = 
-const currDate = now.getDate();
+//Create instance of class using object as paaram
+const task1 = new Task({
+  id: 1,
+  title: "Learn OOps",
+  description: "learning Oops",
+  dueDate: new Date("2020-03-23"),
+});
+const task2 = new Task({
+  id: 1,
+  title: "Learn OOps",
+  description: "learning Oops",
+  dueDate: new Date("2020-03-23"),
+});
 
-console.log("Current Year:", currYear);
-console.log("Current Month:", currMonth);
-console.log("Current Date:", currDate);
+// Mark task1 as completed
+task1.complete();
 
+// Output task details
+console.log(task1);
+console.log(task2);
 
-console.log("*************** END *********************")
+// ---------------------------------
+class Student {
+  public name: string;
+  private _marks: number; // underscore is just convention we use to declare private field
+
+  constructor(name: string, marks: number) {
+    this.name = name;
+    this._marks = marks;
+  }
+
+  //Setter for Validation
+  set marks(value: number) {
+    if (value < 0 || value > 100) {
+      console.log("Marks should be in between 0 to 100");
+      console.log(`Marks is : ${value}`);
+    } else {
+      this._marks = value;
+    }
+  }
+
+  //getter to read/access the marks
+  get marks(): number {
+    return this._marks;
+  }
+}
+
+//Usage
+const student = new Student("Alice", 90);
+console.log(student.marks); // 90
+
+student.marks = 105; // Invalid, prints warning
+console.log(student.marks);
+student.marks = 95; // Valid update
+console.log(student.marks); // 95
